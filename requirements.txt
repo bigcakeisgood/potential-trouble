@@ -1,3 +1,5 @@
+# PyTorch CPU wheels are hosted on this index.
+# Install with uv using: uv pip install --torch-backend=cpu -r requirements.txt
 --index-url https://download.pytorch.org/whl/cpu
 --extra-index-url https://pypi.org/simple
 

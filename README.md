@@ -10,14 +10,15 @@ The first version is intentionally educational and modest: a byte-level tokenize
 
 - Python 3.10+
 - PyTorch 2.1+
+- [uv](https://docs.astral.sh/uv/) for the CPU-only installation below
 
-Install PyTorch for your platform from the official [PyTorch installation selector](https://pytorch.org/get-started/locally/), then:
+The requirements file points to the official PyTorch CPU wheel index. Use uv's explicit CPU backend option so it does not select CUDA/NVIDIA builds:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+uv pip install --torch-backend=cpu -r requirements.txt
 ```
+
+If you use a project-managed Python environment, run that command with the environment's Python selected. The `--torch-backend=cpu` option is important; the index setting alone is not the explicit backend selector.
 
 ## Prepare data
 
